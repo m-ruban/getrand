@@ -11,42 +11,36 @@
     }
 }
 
-.top-line-site {
-    display: block;
-    color: #fff;
-    font-family: Montserrat, sans-serif;
-    font-size: 16px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-
-    @media (min-width: 550px) {
-        display: none;
-    }
-}
-
-.top-line-site__spec-symbol {
-    font-size: 20px;
-    position: relative;
-    top: 1px;
-}
-
-.top-line-site__other-symbols {
-    display: none;
-
-    @media (min-width: 380px) {
-        display: inline;
-    }
-}
-
 .top-line-icons {
-    margin-left: auto;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 20px;
 
     a {
-        display: inline-block;
+        display: inline-flex;
     }
 
     @media @screen-gt-xs {
-        margin-left: 0;
+        gap: 25px;
+    }
+}
+
+.top-line-wrapper .language-switcher {
+    @media @screen-gt-xs {
+        margin-left: 20px;
+    }
+}
+
+.top-line-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 24px;
+    margin: 0 12px;
+    background-color: #404a53;
+
+    @media @screen-gt-xs {
+        display: none;
     }
 }
 
@@ -55,11 +49,6 @@
     content: '';
     height: 25px;
     width: 25px;
-    margin-right: 23px;
-
-    @media @screen-gt-xs {
-        margin-right: 25px;
-    }
 }
 
 .top-line-icon_steam {
@@ -83,11 +72,19 @@
     border: 0;
     background-color: transparent;
     background-image: url('./icons/search.svg');
-    margin-right: 0;
+    margin-left: auto;
 
     @media @screen-gt-xs {
         display: none;
     }
+}
+
+.top-line-icon_kofi {
+    height: 34px;
+    width: 34px;
+    position: relative;
+    top: -1px;
+    background: url('./icons/kofi.svg') center / contain no-repeat;
 }
 
 .top-line-search {
