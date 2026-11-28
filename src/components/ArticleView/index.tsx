@@ -8,7 +8,6 @@ import ParentLink from 'components/ArticleView/ParentLink';
 import RelatedArticles from 'components/ArticleView/RelatedArticles';
 import CategoryBadges from 'components/CategoryBadges';
 import Comments from 'components/Comments';
-import Keywords from 'components/Keywords';
 import SectionHeader from 'components/SectionHeader';
 import Tip from 'components/Tip';
 import TreeElement from 'components/TreeElement';
@@ -19,7 +18,7 @@ const ArticleView: FC = () => {
     const { seo, categories, redactor, autor, children, parent, article_type_keyword } = useSelector(
         (state: RootStore) => state.article
     );
-    const { name, render_tree, meta_keyword } = seo;
+    const { name, render_tree } = seo;
     return (
         <div>
             <SectionHeader title={name} />
@@ -31,7 +30,6 @@ const ArticleView: FC = () => {
             {children.length === 0 && <Tip />}
             <div>
                 <Authors redactor={redactor} author={autor} />
-                <Keywords keywords={meta_keyword} />
             </div>
             {parent && <ParentLink {...parent} type={article_type_keyword} />}
             {children.length === 0 && <Comments />}
