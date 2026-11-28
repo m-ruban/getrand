@@ -40,8 +40,10 @@ const es: TranslationDictionary = {
     descriptionLabel: 'Descripción del anuncio',
     scrollToTopLabel: 'Volver arriba',
     searchLabel: 'Buscar en el sitio',
+    languageLabel: 'Idioma del sitio',
     zenLinkLabel: 'GameSpirit en Yandex Zen',
     boostyLinkLabel: 'GameSpirit en Boosty',
+    kofiLinkLabel: 'GameSpirit en Ko-fi',
     tipBoostyLabel: 'Apoyar en Boosty',
     tipKofiLabel: 'Apoyar a GameSpirit en Ko-fi',
     tipYoomoneyLabel: 'Apoyar en YooMoney',
@@ -64,8 +66,10 @@ const es: TranslationDictionary = {
     aboutUs: 'Sobre nosotros',
     footerSections: 'Secciones',
     footerLinks: 'Enlaces',
+    privacyPolicy: 'Política de privacidad',
     footerContact: 'Contacto',
     zen: 'Zen',
+    yoomoney: 'YooMoney',
     footerAbout:
         'Somos un pequeño equipo de personas con intereses comunes que está creando un sitio sobre videojuegos.',
     footerCopyright:

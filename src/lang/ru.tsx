@@ -38,8 +38,10 @@ const ru = {
     descriptionLabel: 'Описание анонса',
     scrollToTopLabel: 'Наверх',
     searchLabel: 'Поиск по сайту',
+    languageLabel: 'Язык сайта',
     zenLinkLabel: 'Группа в Яндекс.Дзен',
     boostyLinkLabel: 'Страница на Boosty',
+    kofiLinkLabel: 'Страница на Ko-fi',
     tipBoostyLabel: 'Поддержать на Boosty',
     tipKofiLabel: 'Поддержать GameSpirit на Ko-fi',
     tipYoomoneyLabel: 'Поддержать на ЮMoney',
@@ -62,8 +64,10 @@ const ru = {
     aboutUs: 'О нас',
     footerSections: 'Разделы',
     footerLinks: 'Ссылки',
+    privacyPolicy: 'Конфиденциальность',
     footerContact: 'Контакты',
     zen: 'Дзен',
+    yoomoney: 'ЮMoney',
     footerAbout:
         'Мы совсем небольшой коллектив единомышленников, который задался целью создания информационного портала о компьютерных играх.',
     footerCopyright:

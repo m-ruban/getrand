@@ -1,0 +1,37 @@
+@import 'gg-ukit/styles/colors';
+@import 'gg-ukit/styles/screen';
+
+.language-switcher {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    color: @secondary;
+}
+
+.language-switcher__icon {
+    width: 22px;
+    height: 22px;
+    background: url('./globe.svg') center / contain no-repeat;
+
+    @media @screen-lt-s {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+.language-switcher__select {
+    min-height: 44px;
+    padding: 6px 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    color-scheme: dark;
+
+    @media @screen-lt-s {
+        font-size: 18px;
+    }
+}

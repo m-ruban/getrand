@@ -1,19 +1,25 @@
 import { AsyncLocalStorage } from 'async_hooks';
-import { getLanguage, isLanguage, setLanguageResolver } from 'lang/language';
+import {
+    getLanguage,
+    isLanguage,
+    LANGUAGE_COOKIE,
+    LANGUAGE_COOKIE_MAX_AGE,
+    languageFromPath,
+    setLanguageResolver,
+} from 'lang/language';
 
-export const TRANSLATION_COOKIE = 'i18n_test';
-export const LANGUAGE_COOKIE = 'language';
-
-export const languageFromCookies = (header = '') => {
-    const cookies = header.split(';').reduce((result, cookie) => {
+const parseCookies = (header = '') =>
+    header.split(';').reduce((result, cookie) => {
         const separator = cookie.indexOf('=');
         if (separator !== -1) {
             result[cookie.slice(0, separator).trim()] = cookie.slice(separator + 1).trim();
         }
         return result;
     }, {});
-    const language = cookies[LANGUAGE_COOKIE];
-    return cookies[TRANSLATION_COOKIE] === '1' && isLanguage(language) ? language : 'ru';
+
+export const languageFromCookies = (header = '') => {
+    const language = parseCookies(header)[LANGUAGE_COOKIE];
+    return isLanguage(language) ? language : 'ru';
 };
 
 export const apiLanguage = (url, language = getLanguage()) => {
@@ -31,9 +37,21 @@ export const apiLanguage = (url, language = getLanguage()) => {
 const languages = new AsyncLocalStorage();
 setLanguageResolver(() => languages.getStore() || 'ru');
 
-export const withLanguage = (handler) => (req, res, next) =>
-    languages.run(languageFromCookies(req.headers.cookie), () => {
+export const withLanguage = (handler) => (req, res, next) => {
+    const cookies = parseCookies(req.headers.cookie);
+    // Явный язык в ссылке важнее сохранённого выбора, в том числе при первом посещении.
+    const language = languageFromPath(req.originalUrl) || languageFromCookies(req.headers.cookie);
+    if (cookies[LANGUAGE_COOKIE] !== language) {
+        res.cookie(LANGUAGE_COOKIE, language, {
+            maxAge: LANGUAGE_COOKIE_MAX_AGE * 1000,
+            path: '/',
+            sameSite: 'lax',
+            secure: req.secure || req.get('x-forwarded-proto') === 'https',
+        });
+    }
+    return languages.run(language, () => {
         res.set('Cache-Control', 'private, no-store');
         res.vary('Cookie');
         return handler(req, res, next);
     });
+};
