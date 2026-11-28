@@ -34,6 +34,9 @@ const Footer: FC = () => {
                                         <Link href={sectionLink('recommended/')}>{getTrl('recommended')}</Link>
                                     </div>
                                     <div className="footer-link">
+                                        <Link href={sectionLink('privacy/')}>{getTrl('privacyPolicy')}</Link>
+                                    </div>
+                                    <div className="footer-link">
                                         <Link href={sectionLink('companies/')}>{getTrl('companies')}</Link>
                                     </div>
                                     <div className="footer-link">
@@ -52,6 +55,14 @@ const Footer: FC = () => {
                                     </div>
                                     <div className="footer-link">
                                         <Link href="https://boosty.to/gamespirit.org">Boosty</Link>
+                                    </div>
+                                    <div className="footer-link">
+                                        <Link href="https://yoomoney.ru/fundraise/1LGUP355041.261113">
+                                            {getTrl('yoomoney')}
+                                        </Link>
+                                    </div>
+                                    <div className="footer-link">
+                                        <Link href="https://ko-fi.com/gamespiritorg">Ko-fi</Link>
                                     </div>
                                     <div className="footer-link">
                                         <Link href="https://steamcommunity.com/groups/gamespirit-org">Steam</Link>
