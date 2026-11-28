@@ -38,17 +38,14 @@ const languages = new AsyncLocalStorage();
 setLanguageResolver(() => languages.getStore() || 'ru');
 
 export const withLanguage = (handler) => (req, res, next) => {
-    const cookies = parseCookies(req.headers.cookie);
     // Явный язык в ссылке важнее сохранённого выбора, в том числе при первом посещении.
     const language = languageFromPath(req.originalUrl) || languageFromCookies(req.headers.cookie);
-    if (cookies[LANGUAGE_COOKIE] !== language) {
-        res.cookie(LANGUAGE_COOKIE, language, {
-            maxAge: LANGUAGE_COOKIE_MAX_AGE * 1000,
-            path: '/',
-            sameSite: 'lax',
-            secure: req.secure || req.get('x-forwarded-proto') === 'https',
-        });
-    }
+    res.cookie(LANGUAGE_COOKIE, language, {
+        maxAge: LANGUAGE_COOKIE_MAX_AGE * 1000,
+        path: '/',
+        sameSite: 'lax',
+        secure: req.secure || req.get('x-forwarded-proto') === 'https',
+    });
     return languages.run(language, () => {
         res.set('Cache-Control', 'private, no-store');
         res.vary('Cookie');
