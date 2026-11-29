@@ -10,6 +10,7 @@ const ru = {
     latestReviews: 'Последние обзоры',
     latestGuides: 'Последние гайды',
     readMore: 'Далее',
+    readMoreAlt: 'Подробнее',
     topReviews: 'Топ обзоров',
     topGuides: 'Топ гайдов',
     reviews: 'Обзоры',

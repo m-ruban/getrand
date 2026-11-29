@@ -12,6 +12,7 @@ const en: TranslationDictionary = {
     latestReviews: 'Latest reviews',
     latestGuides: 'Latest guides',
     readMore: 'Read more',
+    readMoreAlt: 'Learn more',
     topReviews: 'Top reviews',
     topGuides: 'Top guides',
     reviews: 'Reviews',

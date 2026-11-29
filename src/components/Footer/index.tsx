@@ -24,7 +24,7 @@ const Footer: FC = () => {
                                 <H2 title={getTrl('aboutUs')} />
                                 <div className="footer-about">
                                     <div className="footer-about-content">{getTrl('footerAbout')}</div>
-                                    <Link href={sectionLink('about/')}>{getTrl('readMore')}</Link>
+                                    <Link href={sectionLink('about/')}>{getTrl('readMoreAlt')}</Link>
                                 </div>
                             </Column>
                             <Column l={3} m={3} s={3} xs={4}>

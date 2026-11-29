@@ -12,6 +12,7 @@ const sr: TranslationDictionary = {
     latestReviews: 'Najnovije recenzije',
     latestGuides: 'Najnoviji vodiči',
     readMore: 'Pročitaj više',
+    readMoreAlt: 'Saznaj više',
     topReviews: 'Najbolje recenzije',
     topGuides: 'Najbolji vodiči',
     reviews: 'Recenzije',

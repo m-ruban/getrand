@@ -94,13 +94,13 @@ module.exports = {
             maxInitialRequests: 30,
             cacheGroups: {
                 gg: {
-                    name: 'gg',
+                    name: false,
                     test: (entry) => entry.context && entry.context.match(/gg-ukit/),
                     chunks: 'all',
                     priority: 3,
                 },
                 vendor: {
-                    name: 'vendor',
+                    name: false,
                     test: /node_modules/,
                     chunks: 'all',
                     priority: 2,
