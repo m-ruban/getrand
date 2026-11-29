@@ -22,14 +22,19 @@
 
 .language-switcher__select {
     min-height: 44px;
-    padding: 6px 0;
+    padding: 6px 20px 6px 4px;
     border: 0;
+    border-radius: 0;
+    background: url('./chevron-down.svg') right 4px center / 12px 12px no-repeat;
     background-color: transparent;
+    box-shadow: none;
     color: inherit;
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 16px;
     cursor: pointer;
     color-scheme: dark;
+    -webkit-appearance: none;
+    appearance: none;
 
     @media @screen-lt-s {
         font-size: 18px;
