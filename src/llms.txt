@@ -1,0 +1,39 @@
+# GameSpirit.org
+
+> GameSpirit.org publishes original video game reviews, walkthroughs, guides, and articles about games and the games industry.
+
+The site is available in Russian, English, Spanish, and Serbian. Russian pages use unprefixed URLs. Other languages use `/en/`, `/es/`, and `/sr/` before the same section and article paths.
+
+Article pages use `/reviews/<slug>/` or `/walkthrough/<slug>/`. Company pages use `/companies/<slug>/`, and author article lists use `/users/<login>/`. Follow links from the section listings to find existing articles, companies, and authors.
+
+## Main sections
+
+- [Home](https://gamespirit.org/): Featured content and the latest reviews and guides.
+- [Reviews](https://gamespirit.org/reviews/): Video game reviews and editorial articles.
+- [Walkthroughs and guides](https://gamespirit.org/walkthrough/): Game walkthroughs and guides.
+- [Games](https://gamespirit.org/games/): Game listings with related articles.
+- [Companies](https://gamespirit.org/companies/): Game developers, publishers, and their games.
+- [Categories](https://gamespirit.org/categories/): Browse articles by platform, genre, and other categories.
+- [Game history](https://gamespirit.org/categories/history/): Articles about the history of games and the games industry.
+- [Recommended projects](https://gamespirit.org/recommended/): Projects recommended by GameSpirit.
+
+## Search
+
+- [Search](https://gamespirit.org/search/): Find articles by game title or topic using the query parameter.
+- [Search example](https://gamespirit.org/en/search/?query=silent&type=walkthrough): Search English-language walkthroughs and guides for "silent".
+
+Submit searches as `/search/?query=<URL-encoded title or topic>`. Optional `type=reviews` or `type=walkthrough` filters results by content type; `page` selects the results page. Add a language prefix to search in English, Spanish, or Serbian.
+
+## Languages
+
+- [Russian](https://gamespirit.org/): Default language, without a URL prefix.
+- [English](https://gamespirit.org/en/): English-language pages under /en/.
+- [Spanish](https://gamespirit.org/es/): Spanish-language pages under /es/.
+- [Serbian](https://gamespirit.org/sr/): Serbian-language pages under /sr/.
+
+## Optional
+
+- [About](https://gamespirit.org/about/): The editorial team and contact information.
+- [FAQ](https://gamespirit.org/faq/): Frequently asked questions.
+- [Privacy policy](https://gamespirit.org/privacy/): The site's privacy policy.
+- [Sitemap](https://gamespirit.org/sitemap.xml): Discover additional published pages.

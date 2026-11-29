@@ -5,6 +5,7 @@ const HTMLWebpackPlugin = require('html-webpack-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const LoadablePlugin = require('@loadable/webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 const aliases = require('./aliases');
 
@@ -70,6 +71,9 @@ module.exports = {
             template: path.resolve(__dirname, 'src/index.html'),
             minify: true,
             inject: false,
+        }),
+        new CopyWebpackPlugin({
+            patterns: [{ from: path.resolve(__dirname, 'src/llms.txt'), to: 'llms.txt' }],
         }),
         new MiniCssExtractPlugin({
             filename: '[name].[chunkhash].css',

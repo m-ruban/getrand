@@ -15,6 +15,8 @@ app.get(/\/server\/.*/, async (req, res) => {
 });
 
 // some static
+app.get('/llms.txt', express.static(path.resolve(__dirname, '../'), { maxAge: 3600000 }));
+
 app.get(
     /\.(js|css|map|woff2?|svg)$/,
     express.static(path.resolve(__dirname, '../'), {
