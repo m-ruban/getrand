@@ -15,6 +15,7 @@ import { host } from 'modules/links';
 import routes, { route404 } from 'modules/routes';
 import tags from 'modules/tags';
 
+import { getFontPreloadTags } from 'server/fonts';
 import { apiLanguage, withLanguage } from 'server/language';
 import { browserSentryConfig, captureServerError } from 'server/sentry';
 import { getWithRetry } from 'server/utils';
@@ -131,7 +132,7 @@ const render = async (req, res) => {
         .readFileSync(path.resolve(__dirname, '../index.html'), { encoding: 'utf8' })
         .replace(/<html lang=['"]\w+['"]>/, `<html lang="${language}">`)
         .replace('<div id="app"></div>', appHtml + storeHtml)
-        .replace('<title></title>', tags(metaTags, req.originalUrl, preview))
+        .replace('<title></title>', getFontPreloadTags(language) + tags(metaTags, req.originalUrl, preview))
         .replace('</head>', `${styleTags}</head>`)
         .replace('</body>', `${scriptTags}</body>`);
 
