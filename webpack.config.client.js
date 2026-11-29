@@ -33,7 +33,19 @@ module.exports = {
                 use: ['file-loader'],
             },
             {
-                test: /\.(css|less)$/i,
+                test: /\.css$/i,
+                include: [/getrand\/src/, /gg-ukit/],
+                use: [
+                    {
+                        loader: MiniCssExtractPlugin.loader,
+                    },
+                    {
+                        loader: 'css-loader',
+                    },
+                ],
+            },
+            {
+                test: /\.less$/i,
                 include: [/getrand\/src/, /gg-ukit/],
                 use: [
                     {
