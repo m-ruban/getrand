@@ -13,6 +13,22 @@
 .gallery {
     min-width: 100%;
 
+    .gg-hovered-img > .gg-img,
+    .gg-slider-preview > .gg-img {
+        aspect-ratio: 16 / 9;
+        object-position: center;
+    }
+
+    .gg-hovered-img > .gg-img {
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .gg-slider-preview > .gg-img {
+        height: 100%;
+        object-fit: cover;
+    }
+
     @media @screen-gt-s {
         min-width: 600px;
         max-width: 650px;
