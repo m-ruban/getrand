@@ -8,6 +8,7 @@ import ParentLink from 'components/ArticleView/ParentLink';
 import RelatedArticles from 'components/ArticleView/RelatedArticles';
 import CategoryBadges from 'components/CategoryBadges';
 import Comments from 'components/Comments';
+import LanguageBanner from 'components/LanguageBanner';
 import SectionHeader from 'components/SectionHeader';
 import Tip from 'components/Tip';
 import TreeElement from 'components/TreeElement';
@@ -22,6 +23,7 @@ const ArticleView: FC = () => {
     return (
         <div>
             <SectionHeader title={name} />
+            <LanguageBanner />
             <div className="article-categories">
                 <CategoryBadges categories={categories} />
             </div>

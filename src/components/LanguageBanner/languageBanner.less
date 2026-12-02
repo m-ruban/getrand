@@ -1,0 +1,85 @@
+@import 'gg-ukit/styles/colors';
+@import 'gg-ukit/styles/screen';
+
+.language-banner {
+    display: grid;
+    /* stylelint-disable-next-line unit-allowed-list */
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 4px;
+    background-color: @tertiary;
+    color: @secondary;
+
+    @media @screen-lt-s {
+        /* stylelint-disable-next-line unit-allowed-list */
+        grid-template-columns: minmax(0, 1fr) 44px;
+        gap: 12px;
+        padding: 12px;
+    }
+}
+
+.language-banner__message {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.language-banner__action {
+    .gg-button {
+        min-height: 44px;
+        padding: 12px 16px;
+        white-space: nowrap;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+    }
+
+    @media @screen-lt-s {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        .gg-button {
+            width: 100%;
+        }
+    }
+}
+
+.language-banner__close {
+    display: flex;
+    align-self: start;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background-color: transparent;
+    color: inherit;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background-color: @tertiary-dimmed;
+    }
+
+    &:focus-visible {
+        outline: 2px solid @secondary;
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    @media @screen-lt-s {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
