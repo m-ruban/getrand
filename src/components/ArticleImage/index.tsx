@@ -14,6 +14,8 @@ import useZoom, { EMPTY_IMG } from 'hooks/useZoom';
 
 import ModalImage from 'components/ModalImage';
 
+import 'components/ArticleImage/articleImage.less';
+
 interface ArticleImageProps extends BasicImageProps {
     preview: string;
     note?: string | string[] | ReactElement;
