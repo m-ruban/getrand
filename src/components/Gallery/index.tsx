@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import Button, { ButtonKind } from 'gg-ukit/components/Button';
 import SearchAdd from 'gg-ukit/components/Icon/SearchAdd';
@@ -24,7 +24,7 @@ interface GalleryImage extends BasicImageProps {
 
 interface GalleryProps {
     slides?: GalleryImage[];
-    note?: string;
+    note?: ReactNode;
 }
 
 const Gallery: FC<GalleryProps> = ({ slides, note }) => {

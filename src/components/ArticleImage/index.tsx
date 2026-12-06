@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactElement } from 'react';
 
 import Button, { ButtonKind } from 'gg-ukit/components/Button';
 import SearchAdd from 'gg-ukit/components/Icon/SearchAdd';
@@ -16,13 +16,14 @@ import ModalImage from 'components/ModalImage';
 
 interface ArticleImageProps extends BasicImageProps {
     preview: string;
-    note: string;
+    note?: string | string[] | ReactElement;
     kind?: FramedImageKind;
 }
 
 const ArticleImage: FC<ArticleImageProps> = ({ src, alt, preview, kind, note = '' }) => {
     const [zoom, setZoom] = useZoom();
     const imageLoadType = useImageLoadType();
+    const caption = Array.isArray(note) ? note.join('') : note;
     return (
         <>
             <Modal
@@ -36,7 +37,7 @@ const ArticleImage: FC<ArticleImageProps> = ({ src, alt, preview, kind, note = '
             <FramedImage
                 alt={alt}
                 src={gallerySrcImg(preview)}
-                note={note}
+                note={caption}
                 kind={kind}
                 loading={imageLoadType}
                 hoverView={

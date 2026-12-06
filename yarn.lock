@@ -3426,10 +3426,10 @@ get-symbol-description@^1.0.0:
     call-bind "^1.0.2"
     get-intrinsic "^1.1.1"
 
-gg-ukit@1.0.27:
-  version "1.0.27"
-  resolved "https://registry.yarnpkg.com/gg-ukit/-/gg-ukit-1.0.27.tgz#aebee28946d0ad85ef3d576fd788b4b207bd889f"
-  integrity sha512-AtedTNoX+nsj3QkLGun8XOdTPO9Pc9KPgmI+jB8EGFR6o33yMzXXcGZMCzASgSLCLJaYPGaEEPkZIrwEhIgW6A==
+gg-ukit@1.0.29:
+  version "1.0.29"
+  resolved "https://registry.yarnpkg.com/gg-ukit/-/gg-ukit-1.0.29.tgz#31896b09ffd16a7c0a2c47c34711f1cfc614be57"
+  integrity sha512-wF13LbJLkPiEWmy5IW4mmPpWHbL/+XIcYAyS8HlXiro5Z3m8J9LK+gNQ2txZTpK2Gl0gvX+SsTLAfBMlGsa1wg==
   dependencies:
     classnames "^2.3.1"
     react "^17.0.2"
